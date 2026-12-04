@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liiga Stats</title>
+  <link rel="stylesheet" href="/css/spectre.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="importmap">
+{
+  "imports": {
+    "chart.js/auto": "https://esm.sh/chart.js@4/auto"
+  }
+}
+</script>
+  <script type="module" src="/frontend/app.js"></script>
+</head>
+<body>
+  <div class="container grid-lg p-2">
+    <header class="navbar">
+      <section class="navbar-section">
+        <h1>Liiga Stats</h1>
+      </section>
+      <section class="navbar-section">
+        <button id="loadButton" class="btn btn-primary"> Lataa tiedot </button>
+      </section>
+    </header>
+    <div class="card d-hide" id="statsCard">
+      <div class="card-header">
+        <div class="section-buttons" id="sectionTabs">
+          <button type="button" class="btn btn-primary" data-section="pointsStats">Sarjapisteet</button>
+          <button type="button" class="btn" data-section="winsStats">Voitot</button>
+          <button type="button" class="btn" data-section="matchStats">Ottelutilastot</button>
+          <button type="button" class="btn" data-section="attendanceStats">Yleisö TOP</button>
+          <button type="button" class="btn" data-section="averageAttendanceStats">Yleisö/joukkue</button>
+          <button type="button" class="btn" data-section="gamesSection">Ottelut</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <section id="pointsStats" class="dataSection" hidden>
+          <h2>Sarjapisteet joukkueittain</h2>
+          <canvas id="pointsChart"></canvas>
+          <h3>Pisteiden laskentasäännöt</h3>
+          <div id="pointsRules"></div>
+        </section>
+        <section id="winsStats" class="dataSection" hidden>
+          <h2>Voitot joukkuetta kohden</h2>
+          <canvas id="winsChart"></canvas>
+          <p>Kaikkien joukkueiden voittojen määrä kaudella 2025-2026.</p>
+        </section>
+        <section id="matchStats" class="dataSection" hidden>
+          <h2>Ottelutilastot</h2>
+          <div class="form-group col-4 col-sm-12 p-centered">
+            <label class="form-label" for="teamSelect">Joukkue:</label>
+            <select id="teamSelect" class="form-select">
+              <option value="all">Kaikki joukkueet</option>
+            </select>
+          </div>
+          <canvas id="matchStatsChart"></canvas>
+          <p>Koti- ja vierasvoittojen sekä -tappioiden määrä. Tilastoja voi tarkastella myös joukkueittain.</p>
+        </section>
+        <section id="attendanceStats" class="dataSection" hidden>
+          <h2>Suurimmat yleisömäärät</h2>
+          <canvas id="attendanceChart"></canvas>
+          <p>Kauden 2025-2026 kymmenen ottelua, joissa oli eniten katsojia.</p>
+        </section>
+        <section id="averageAttendanceStats" class="dataSection" hidden>
+          <h2>Yleisömäärät joukkueittain</h2>
+          <canvas id="averageAttendanceChart"></canvas>
+          <p>Joukkueiden kotiotteluiden keskimääräinen yleisömäärä.</p>
+        </section>
+        <section id="gamesSection" class="dataSection" hidden>
+          <h2>Ottelut</h2>
+          <div id="gamesTable"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

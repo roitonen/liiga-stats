@@ -1,0 +1,73 @@
+.section-buttons {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  width: 100%;
+}
+
+.section-buttons .btn {
+  height: auto;
+  min-width: 0;
+  min-height: 40px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#pointsRules {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+#pointsRules .points-rules-table {
+  width: 100%;
+}
+
+.games-table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.games-table-container table {
+  width: 100%;
+  min-width: 760px;
+}
+
+@media (max-width: 840px) {
+  .section-buttons .btn {
+    font-size: 0.6rem;
+  }
+}
+
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  h2 {
+    font-size: 1.28rem;
+  }
+
+  h3 {
+    font-size: 1.12rem;
+  }
+
+  .section-buttons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .navbar-section,
+  .navbar-section .btn {
+    margin: 0 auto;
+    justify-content: center;
+  }
+
+  #pointsRules table {
+    font-size: 80%;
+  }
+}
