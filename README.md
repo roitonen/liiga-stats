@@ -119,7 +119,7 @@ Run the following commands in SQLite:
 
 ```text
 .mode csv
-.separator ";"
+.separator ","
 .import --skip 1 liiga25-26.csv games
 ```
 
